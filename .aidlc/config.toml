@@ -1,0 +1,136 @@
+# AI-DLC プロジェクト設定
+# 新規プロジェクトの雛形。[...] を埋めて使う。
+# 各キーの意味は docs/configuration.md を参照。
+
+starter_kit_version = "3.0.0-beta.2"
+
+[project]
+name = "[プロジェクト名]"
+type = "android"
+description = "[プロダクトの 1 文説明]"
+
+[project.tech_stack]
+languages = ["Dart"]
+frameworks = ["Flutter"]
+tools = ["Claude Code", "Android SDK", "Gradle"]
+
+[rules]
+# 開発ルール
+
+[rules.coding]
+naming_convention = "lowerCamelCase"
+# Dart/Flutter は Effective Dart 準拠（詳細は .aidlc/rules.md）
+
+[rules.security]
+validate_user_input = true
+use_env_for_secrets = true
+
+[rules.ui_mock]
+# UI モック（実装着手前のユーザー承認）
+# "auto"（既定） | "true" | "false"
+# Android アプリは画面を持つため auto で有効になる。
+# 手順の SoT: skills/aidlc/steps/common/ui-mock.md
+enabled = "auto"
+
+[rules.git]
+commit_on_unit_complete = true
+commit_on_phase_complete = true
+branch_mode = "branch"
+unit_branch_enabled = false
+squash_enabled = true
+merge_method = "merge"
+draft_pr = "always"
+ai_author = "Claude <noreply@anthropic.com>"
+ai_author_auto_detect = true
+
+[rules.documentation]
+language = "日本語"
+
+[rules.reviewing]
+# mode: "recommend" | "required" | "disabled"
+mode = "required"
+# tools: AI レビューに使用するツールの優先順位リスト（先頭から available なものを採用）
+# - "claude" は外部 CLI として解決される（別プロセスの claude -p が fresh context で走る）。
+#   本テンプレートは上流キットの "claude" -> "self" alias を撤去している（review-routing.md §2）
+# - セルフレビューを意図する場合は "claude" ではなく "self" を指定する
+# - codex CLI を導入済みなら ["codex", "claude"] とすると別モデルが優先される
+tools = ["claude"]
+# exclude_patterns: レビュー対象から除外するファイルパターン
+# - デフォルトパターン(.env*, *.key, *.pem, credentials.*, *secret*)は常に適用
+# - Android 署名鍵・Play Console 資格情報は絶対にコミットしない
+exclude_patterns = ["*.jks", "*.keystore", "key.properties", "**/google-services.json", "**/play-store-credentials*.json"]
+
+[rules.automation]
+# mode: "manual" | "semi_auto"
+mode = "semi_auto"
+
+[rules.custom]
+# プロジェクト固有のカスタムルール（詳細は .aidlc/rules.md）
+
+[rules.branch]
+# mode: "branch" | "worktree" | "ask"
+mode = "branch"
+
+[rules.worktree]
+enabled = false
+
+[rules.release]
+changelog = true
+version_tag = true
+
+[rules.linting]
+enabled = true
+command = "npx markdownlint-cli2"
+
+[rules.depth_level]
+# level: "minimal" | "standard" | "comprehensive"
+level = "standard"
+history_level = "standard"
+
+[rules.cycle]
+# mode: "default" | "named" | "ask"
+mode = "default"
+git_tracked = true
+
+[rules.size_check]
+enabled = true
+max_bytes = 150000
+max_lines = 1000
+max_tokens = 40000
+target_pattern = "*.md"
+
+[rules.feedback]
+# AI-DLC スターターキットへのフィードバック送信機能
+# - 非公開プロダクトでは false にする
+enabled = false
+upstream_repo = "ikeisuke/ai-dlc-starter-kit"
+
+[rules.version_check]
+# フェーズ開始時のスターターキット最新版確認
+# - スターターキットをリポジトリ内に同梱している場合は false
+enabled = false
+
+[rules.construction]
+# Self-Healing ループの最大リトライ回数
+max_retry = 3
+
+[rules.preflight]
+enabled = true
+checks = ["gh", "review-tools", "config-validation"]
+
+[rules.github]
+# Milestone 自動作成 / 紐付け / close
+milestone_enabled = true
+
+[rules.squash.internal_ci_checks]
+# squash-unit.sh が Unit 完了時に opt-in で実行する CI 構造チェックスクリプト一覧
+# - リポジトリルート相対パスのみ許容
+# - ファイルが存在するものだけが実行される（opt-in シグナル）
+scripts = [
+    "bin/check-bash-substitution.sh",
+]
+
+[rules.retrospective]
+# "interactive" | "local-issue-only" | "mirror-only" | "local-and-mirror" | "disabled"
+feedback_mode = "local-issue-only"
+feedback_max_per_cycle = 3

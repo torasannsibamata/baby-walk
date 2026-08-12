@@ -1,0 +1,165 @@
+<!doctype html>
+<!--
+  UI モック テンプレート（AI-DLC）
+  配置先: .aidlc/cycles/{{CYCLE}}/design-artifacts/ui-mockups/unit_{NNN}_ui_mockup.html
+  手順の SoT: skills/aidlc/steps/common/ui-mock.md
+
+  規約（詳細は ui-mock.md §3）:
+    - 単一ファイルで自己完結させる。外部 CDN / Web フォント / リモート画像を参照しない
+    - 全画面を 1 枚に縦に並べ、01. 02. の連番と画面名を付ける
+    - ダミーは実データ相当の長さ・件数にする（Lorem ipsum / 項目1 は使わない）
+    - ダミーに実在の人物名・組織名を使わない
+    - 空状態 / 1 件 / 上限付近 / 極端に長い入力値を描く
+    - 見た目から読み取れない判断は末尾の「決定事項」に埋め込む
+-->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI モック — [プロダクト名] rev.1</title>
+<style>
+  /* 明示的にライト/ダーク両対応。片方だけ定義すると閲覧環境で読めなくなる */
+  :root {
+    --bg: #f7f7f8;
+    --surface: #ffffff;
+    --ink: #1b1b1f;
+    --ink-muted: #6b6b75;
+    --line: #dcdce2;
+    --accent: #3d5afe;
+    --frame-w: 360px;   /* 端末幅の想定値。実機の論理解像度に合わせる */
+    --frame-h: 760px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #131317;
+      --surface: #1d1d22;
+      --ink: #ececf1;
+      --ink-muted: #9a9aa6;
+      --line: #34343d;
+      --accent: #8c9eff;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #131317; --surface: #1d1d22; --ink: #ececf1;
+    --ink-muted: #9a9aa6; --line: #34343d; --accent: #8c9eff;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 32px 20px 80px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: system-ui, sans-serif;
+    line-height: 1.6;
+  }
+  .sheet { max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px; }
+
+  /* 画面ブロック: 連番 + 画面名 + 端末フレーム + 補足 */
+  .screen { display: flex; flex-direction: column; gap: 12px; }
+  .screen > h2 {
+    margin: 0; font-size: 15px; letter-spacing: .04em;
+    color: var(--ink-muted); font-weight: 600;
+  }
+  .screen > h2 .no { color: var(--accent); font-variant-numeric: tabular-nums; }
+  .row { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+
+  .frame {
+    width: var(--frame-w); height: var(--frame-h);
+    background: var(--surface);
+    border: 1px solid var(--line); border-radius: 22px;
+    overflow: hidden; position: relative;
+    display: flex; flex-direction: column;
+  }
+  .frame figcaption {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 4px 10px; font-size: 11px;
+    color: var(--ink-muted); background: var(--bg); border-top: 1px solid var(--line);
+  }
+
+  .note {
+    flex: 1 1 260px; min-width: 240px;
+    font-size: 13px; color: var(--ink-muted);
+  }
+  .note ul { margin: 6px 0 0; padding-left: 18px; }
+
+  /* 決定事項テーブル */
+  .decisions { max-width: 1100px; margin: 64px auto 0; }
+  .decisions table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .decisions th, .decisions td {
+    border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top;
+  }
+  .decisions th { background: var(--surface); white-space: nowrap; }
+  .scroll-x { overflow-x: auto; }
+</style>
+</head>
+<body>
+
+<div class="sheet">
+
+  <!-- ============ 画面ごとに .screen をコピーして使う ============ -->
+  <section class="screen">
+    <h2><span class="no">01.</span> [画面名]</h2>
+    <div class="row">
+
+      <figure class="frame" style="margin:0">
+        <!-- ここに画面の中身を描く -->
+        <figcaption>通常状態</figcaption>
+      </figure>
+
+      <!-- 状態のバリエーションは同じ画面の隣に並べる -->
+      <figure class="frame" style="margin:0">
+        <figcaption>空状態</figcaption>
+      </figure>
+
+      <figure class="frame" style="margin:0">
+        <figcaption>上限付近 / 極端に長い入力値</figcaption>
+      </figure>
+
+      <div class="note">
+        <strong>この画面で決めたいこと</strong>
+        <ul>
+          <li>[ユーザーに判断してほしい点]</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+
+<!-- ============ 見た目から読み取れない判断をここに残す ============ -->
+<section class="decisions">
+  <h2>決定事項</h2>
+  <div class="scroll-x">
+    <table>
+      <thead>
+        <tr><th>ID</th><th>決定</th><th>根拠</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>D-1</td>
+          <td>[閾値・算出式・寸法定数・文言選定など]</td>
+          <td>[なぜそう決めたか。覆った決定は「rev.N で撤回」と注記して残す]</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>幾何・寸法の数値検証</h2>
+  <div class="scroll-x">
+    <table>
+      <thead>
+        <tr><th>検証項目</th><th>判定条件</th><th>実測値</th><th>結果</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>要素同士の重なり</td><td>最小中心間距離 ≧ 要素直径</td><td>-</td><td>-</td></tr>
+        <tr><td>固定要素による遮蔽</td><td>覆われる要素 0 件</td><td>-</td><td>-</td></tr>
+        <tr><td>描画領域からのはみ出し</td><td>フレーム外の要素 0 件</td><td>-</td><td>-</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+</body>
+</html>
