@@ -1,0 +1,28 @@
+# このリポジトリの改行コード方針
+#
+# 開発機は Windows（core.autocrlf=true が Git for Windows のシステム既定）だが、
+# AI-DLC のスクリプト群（skills/aidlc/scripts/*.sh、bin/*.sh）は Git Bash で実行される。
+# CRLF で checkout されると shebang 行末の CR が原因で
+# `bash: ...\r: command not found` となり hook / スクリプトが全滅するため、
+# 作業ツリーでも LF に固定する。
+* text=auto eol=lf
+
+# Windows のバッチファイルのみ CRLF を維持する（Gradle wrapper 等）
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# バイナリ（改行変換の対象外）
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary
+*.jar binary
+*.keystore binary
+*.jks binary
+*.apk binary
+*.aab binary
