@@ -50,17 +50,24 @@ coverage/
 # 除外すると、チェックアウト直後に flutter test が通らず原因が分かりにくい。
 
 # ---------------------------------------------------------------------------
-# Android
+# Android（Flutter プロジェクトは app/ 配下に置くため ** で解決する）
 # ---------------------------------------------------------------------------
-android/.gradle/
-android/local.properties
-android/captures/
-android/app/release/
-android/app/debug/
-android/app/profile/
-android/.cxx/
+**/android/.gradle/
+**/android/local.properties
+**/android/captures/
+**/android/app/release/
+**/android/app/debug/
+**/android/app/profile/
+**/android/.cxx/
 *.apk
 *.aab
+
+# ---------------------------------------------------------------------------
+# Cloudflare Workers（proxy/）
+# ---------------------------------------------------------------------------
+.wrangler/
+.dev.vars
+.dev.vars.*
 
 # ---------------------------------------------------------------------------
 # 署名鍵・資格情報【絶対にコミットしない】
