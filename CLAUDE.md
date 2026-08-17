@@ -1,10 +1,11 @@
-# プロジェクトルール（[プロジェクト名]）
+# プロジェクトルール（baby-walk）
 
-> このファイルは新規プロジェクトの雛形である。`[...]` を埋め、不要な行は削除する。
 > AI-DLC の手順本体は `skills/` にあり、本ファイルはプロジェクト固有の前提と
 > AI エージェントの振る舞い規約のみを持つ。
 
-[プロダクトの 1〜2 文の説明。何を解決するアプリか、どこへ配信するか]
+赤ちゃんのお散歩時間を管理する Android アプリ。大気質（OpenAQ）と気象（Open-Meteo）から
+1 日の中で散歩に適した時間帯を推薦する。配信は GitHub Releases での APK 直接配布（全世界・日英 2 言語）で、
+Google Play の登録料と恒常的な運用費を発生させない。
 
 - プロダクト制約・コーディング規約・セキュリティ要件の Single Source of Truth: [`.aidlc/rules.md`](./.aidlc/rules.md)
 - プロジェクト設定: [`.aidlc/config.toml`](./.aidlc/config.toml)
@@ -63,10 +64,25 @@ AI エージェントは context window 使用量を直接観測できない。�
 
 | 項目 | 値 |
 |------|-----|
-| OS | [例: Windows 11] |
-| シェル | [例: PowerShell（primary）/ Git Bash（`bin/*.sh` 実行用）] |
-| 言語 / SDK | [例: Flutter 3.44.9 stable（Dart 3.12.2）] |
-| その他 | [例: JDK Temurin 21] |
+| OS | Windows 11 Pro（10.0.26200） |
+| シェル | PowerShell（primary）/ Git Bash（`bin/*.sh`・`skills/aidlc/scripts/*.sh` 実行用） |
+| 言語 / SDK | Flutter 3.44.9 stable / TypeScript（Cloudflare Workers プロキシ） |
+| その他 | JDK Temurin 21 / gh 2.97.0 / dasel v3 / jq 1.8.2 |
+| リポジトリ | `torasannsibamata/baby-walk`（public） |
+
+### スクリプト実行時間の注意
+
+`skills/aidlc/scripts/*.sh` は本開発機（Windows / Git Bash）では 1 回の実行に
+**1〜2 分かかる**（実測: `env-info.sh` / `read-config.sh` がタイムアウト 120 秒に到達）。
+AI エージェントは同一値を繰り返し取得せず、プリフライトで取得した設定値を
+コンテキスト変数として保持して使い回す。複数スクリプトが必要な場合は
+`run_in_background` で並行実行し、待ち時間に別作業を進める。
+
+### 改行コード
+
+`.gitattributes` で作業ツリーを LF 固定にしている（`* text=auto eol=lf`）。
+開発機は `core.autocrlf=true`（Git for Windows のシステム既定）のため、これを外すと
+clone 時に `*.sh` が CRLF になり shebang 行末の CR で AI-DLC スクリプトと hook が全滅する。
 
 ### 日本語テキストの取り扱い
 

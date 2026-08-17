@@ -1,18 +1,17 @@
 # AI-DLC プロジェクト設定
-# 新規プロジェクトの雛形。[...] を埋めて使う。
 # 各キーの意味は docs/configuration.md を参照。
 
 starter_kit_version = "3.0.0-beta.2"
 
 [project]
-name = "[プロジェクト名]"
+name = "baby-walk"
 type = "android"
-description = "[プロダクトの 1 文説明]"
+description = "大気質（OpenAQ）と気象（Open-Meteo）から、赤ちゃんの散歩に適した時間帯を推薦する Android アプリ"
 
 [project.tech_stack]
-languages = ["Dart"]
-frameworks = ["Flutter"]
-tools = ["Claude Code", "Android SDK", "Gradle"]
+languages = ["Dart", "TypeScript"]
+frameworks = ["Flutter", "Cloudflare Workers"]
+tools = ["Claude Code", "Android SDK", "Gradle", "wrangler"]
 
 [rules]
 # 開発ルール
@@ -58,7 +57,7 @@ tools = ["claude"]
 # exclude_patterns: レビュー対象から除外するファイルパターン
 # - デフォルトパターン(.env*, *.key, *.pem, credentials.*, *secret*)は常に適用
 # - Android 署名鍵・Play Console 資格情報は絶対にコミットしない
-exclude_patterns = ["*.jks", "*.keystore", "key.properties", "**/google-services.json", "**/play-store-credentials*.json"]
+exclude_patterns = ["*.jks", "*.keystore", "key.properties", "**/google-services.json", "**/play-store-credentials*.json", ".dev.vars", ".dev.vars.*"]
 
 [rules.automation]
 # mode: "manual" | "semi_auto"
